@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胜利星芒 · 粒子圣诞树</title>
+    <meta name="description" content="用自己的照片和祝福，装点一棵会散成星云的圣诞树。">
+    <meta name="theme-color" content="#060a17">
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/style.css?v=victory-20">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+            "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="loader" role="status">
+        <div class="spinner"></div>
+        <p>正在点亮圣诞树…</p>
+    </div>
+
+    <canvas id="backdrop" aria-hidden="true"></canvas>
+    <canvas id="portrait-backdrop" aria-hidden="true"></canvas>
+    <div id="canvas-container" aria-hidden="true"></div>
+
+    <div id="ui-layer">
+        <header class="greeting">
+            <h1>Merry Christmas</h1>
+            <p id="greeting-text">愿你所念皆如愿，所遇皆温暖。</p>
+        </header>
+
+        <section class="blessing-card" aria-live="polite" aria-label="圣诞祝福，点击收起" tabindex="0">
+            <p class="blessing-title">獭獭：圣诞快乐</p>
+            <p>工作与搞钱重要，开心更重要！</p>
+            <p>继续在你热爱的世界里闪闪发光吧，</p>
+            <p>只要你不放弃生活，生活也不敢随便放弃你。</p>
+        </section>
+
+        <div class="toolbar interactive" aria-label="贺卡工具">
+            <button id="greeting-btn" type="button">写祝福</button>
+            <button id="save-btn" type="button">保存图片</button>
+        </div>
+
+        <div class="bottom-panel">
+            <div class="dock interactive" aria-label="圣诞树控制">
+                <div class="modes" aria-label="切换形态" role="group">
+                    <button type="button" data-mode="TREE" aria-pressed="true">聚成树</button>
+                    <button type="button" data-mode="SCATTER" aria-pressed="false">粒子爆散</button>
+                    <button type="button" id="photo-btn" data-mode="FOCUS" aria-pressed="false" disabled>看照片</button>
+                </div>
+                <div class="actions">
+                    <label class="file-button">
+                        加照片
+                        <input type="file" id="file-input" multiple accept="image/*" aria-label="加照片">
+                    </label>
+                    <button id="camera-btn" type="button" aria-pressed="false">开启手势</button>
+                </div>
+            </div>
+            <p class="hint" id="interaction-hint"></p>
+            <p class="notice" id="notice" role="status"></p>
+        </div>
+    </div>
+
+    <dialog id="greeting-dialog">
+        <h2>写一句圣诞祝福</h2>
+        <form method="dialog">
+            <label for="greeting-input">祝福语</label>
+            <input type="text" id="greeting-input" name="greeting" maxlength="60" placeholder="写给你想祝福的人">
+            <div class="dialog-actions">
+                <button value="cancel">取消</button>
+                <button class="primary" value="save">保存祝福</button>
+            </div>
+        </form>
+    </dialog>
+
+    <div id="webcam-wrapper" hidden>
+        <video id="webcam" autoplay playsinline muted aria-label="摄像头预览"></video>
+        <div id="debug-info"></div>
+        <div id="status-info"></div>
+    </div>
+
+    <script type="module">
+        import('./js/main.js?v=victory-20').then(({ boot }) => boot()).catch((error) => {
+            console.error(error);
+            document.querySelector('#loader .spinner').hidden = true;
+            document.querySelector('#loader p').textContent =
+                '圣诞树暂时无法加载。请检查网络，或用支持 WebGL 的浏览器刷新重试。';
+        });
+    </script>
+</body>
+</html>
